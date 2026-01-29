@@ -41,3 +41,34 @@ class TestPersonalAccount:
     def test_promo(self, make_personal_account, pesel, promo, expected):
         account = make_personal_account("John", "Doe", pesel, promo)
         assert account.balance == expected
+
+    def test_express_outgoing_insufficient_funds(self, make_personal_account):
+        account = make_personal_account("John", "Doe", "00000000000")
+        account.balance = 1.0
+
+        result = account.express_outgoing(10)
+
+        assert result is False
+        assert account.balance == 1.0
+        assert account.history == []
+    def test_submit_for_loan_rejected(self, make_personal_account):
+        account = make_personal_account("John", "Doe", "00000000000")
+        account.history = ["-10", "-20", "-30"] 
+
+        result = account.submit_for_loan(1000)
+
+        assert result is False
+        assert account.balance == 0.0
+
+    def test_to_dict(self, make_personal_account):
+        account = make_personal_account("John", "Doe", "00000000000")
+        account.balance = 123.45
+
+        result = account.to_dict()
+
+        assert result == {
+            "name": "John",
+            "surname": "Doe",
+            "pesel": "00000000000",
+            "balance": 123.45
+        }
