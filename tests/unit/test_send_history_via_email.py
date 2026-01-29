@@ -1,7 +1,6 @@
 from pytest_mock import MockFixture
 from src.company_account import CompanyAccount
 from src.personal_account import PersonalAccount
-from src.account import Account
 import pytest
 
 class TestSendHistoryViaEmail:
