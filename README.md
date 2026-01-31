@@ -2,11 +2,11 @@
 # Bank-app
 
 ## Author:
-name:
+name: Maksymilian
 
-surname:
+surname: Suchecki
 
-group:
+group: 2
 
 ## How to start the app
 
